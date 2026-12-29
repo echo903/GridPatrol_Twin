@@ -1,0 +1,1565 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "变电站巡检平台 · 三方交换契约 v1.0",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/scene"
+    },
+    {
+      "$ref": "#/$defs/plan"
+    },
+    {
+      "$ref": "#/$defs/command"
+    },
+    {
+      "$ref": "#/$defs/decision"
+    },
+    {
+      "$ref": "#/$defs/event"
+    }
+  ],
+  "$defs": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x_m",
+        "y_m"
+      ],
+      "properties": {
+        "x_m": {
+          "type": "number"
+        },
+        "y_m": {
+          "type": "number"
+        }
+      }
+    },
+    "pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x_m",
+        "y_m",
+        "heading_rad"
+      ],
+      "properties": {
+        "x_m": {
+          "type": "number"
+        },
+        "y_m": {
+          "type": "number"
+        },
+        "heading_rad": {
+          "type": "number"
+        }
+      }
+    },
+    "robot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "truth",
+        "estimate",
+        "speed_mps",
+        "battery_pct",
+        "state",
+        "online",
+        "hv_mode",
+        "task_id"
+      ],
+      "properties": {
+        "truth": {
+          "$ref": "#/$defs/pose"
+        },
+        "estimate": {
+          "$ref": "#/$defs/pose"
+        },
+        "speed_mps": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "battery_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "state": {
+          "enum": [
+            "IDLE",
+            "PLANNING",
+            "MOVING",
+            "WORKING",
+            "CHARGING",
+            "FAULT",
+            "ESTOP"
+          ]
+        },
+        "online": {
+          "type": "boolean"
+        },
+        "hv_mode": {
+          "type": "boolean"
+        },
+        "task_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "action": {
+      "enum": [
+        "GOTO",
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE",
+        "CHARGE",
+        "DOCK"
+      ]
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "kv",
+        "center",
+        "width_m",
+        "height_m",
+        "status",
+        "load_rate",
+        "base_rise_k"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "TRANSFORMER",
+            "BREAKER",
+            "DISCONNECTOR",
+            "BUSBAR",
+            "ARRESTER",
+            "CABINET"
+          ]
+        },
+        "kv": {
+          "enum": [
+            10,
+            35,
+            110,
+            220,
+            500
+          ]
+        },
+        "center": {
+          "$ref": "#/$defs/point"
+        },
+        "width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "status": {
+          "enum": [
+            "ON",
+            "OFF",
+            "FAULT"
+          ]
+        },
+        "load_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "base_rise_k": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 45
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "scene_id",
+        "seed",
+        "width_m",
+        "height_m",
+        "grid_m",
+        "devices",
+        "zones",
+        "points",
+        "robot",
+        "charger",
+        "environment"
+      ],
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "grid_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/device"
+          },
+          "minItems": 15,
+          "maxItems": 30
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "vertices"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "vertices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/point"
+                },
+                "minItems": 3
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "device_id",
+              "at",
+              "actions"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "device_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "$ref": "#/$defs/point"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/action"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          },
+          "minItems": 10,
+          "maxItems": 20
+        },
+        "robot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "initial",
+            "battery_pct"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "initial": {
+              "$ref": "#/$defs/pose"
+            },
+            "battery_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "charger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "at"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "at": {
+              "$ref": "#/$defs/point"
+            }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "temp_c",
+            "rh_pct"
+          ],
+          "properties": {
+            "temp_c": {
+              "type": "number"
+            },
+            "rh_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan_id",
+        "revision",
+        "scene_id",
+        "rules_version",
+        "source",
+        "steps"
+      ],
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "enum": [
+            "LLM",
+            "TEMPLATE"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "no",
+              "action",
+              "target"
+            ],
+            "properties": {
+              "no": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "action": {
+                "$ref": "#/$defs/action"
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "rules_version",
+        "verdict",
+        "reason",
+        "metric",
+        "value",
+        "limit",
+        "unit",
+        "task_id",
+        "action"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "enum": [
+            "PASS",
+            "BLOCK",
+            "CORRECT",
+            "ESTOP"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "action": {
+          "enum": [
+            "ALLOW",
+            "REJECT",
+            "SLOW",
+            "REROUTE",
+            "STOP",
+            "WAIT",
+            "RETURN"
+          ]
+        }
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "scene_id",
+        "run_id",
+        "command_id",
+        "expected_tick",
+        "kind",
+        "args"
+      ],
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "START",
+            "PAUSE",
+            "RESUME",
+            "STEP",
+            "SET_SPEED",
+            "TERMINATE",
+            "ESTOP",
+            "RESET_ESTOP",
+            "RESUME_MISSION",
+            "SET_FAULT",
+            "CONFIRM_PLAN",
+            "SWITCH_RULES",
+            "INSTALL_ROUTE"
+          ]
+        },
+        "args": {
+          "type": "object"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "START"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {}
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "PAUSE"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {}
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "RESUME"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {}
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "STEP"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {}
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "SET_SPEED"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "factor"
+              ],
+              "properties": {
+                "factor": {
+                  "enum": [
+                    1,
+                    2,
+                    4
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "TERMINATE"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {}
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "ESTOP"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {}
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "RESET_ESTOP"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {}
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "RESUME_MISSION"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task_id"
+              ],
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "SET_FAULT"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "fault",
+                "enabled"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fault": {
+                  "enum": [
+                    "OVERHEAT",
+                    "DRIFT",
+                    "COMMS_LOSS",
+                    "DRIVE"
+                  ]
+                },
+                "enabled": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "CONFIRM_PLAN"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "plan"
+              ],
+              "properties": {
+                "plan": {
+                  "$ref": "#/$defs/plan"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "SWITCH_RULES"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rules_version"
+              ],
+              "properties": {
+                "rules_version": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "INSTALL_ROUTE"
+            },
+            "args": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task_id",
+                "based_on_tick",
+                "rules_version",
+                "path",
+                "revision",
+                "step",
+                "request_seq"
+              ],
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "based_on_tick": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "rules_version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "minItems": 0
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "step": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "request_seq": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "scene_id",
+        "run_id",
+        "seq",
+        "tick",
+        "sim_time_ms",
+        "source",
+        "entity_id",
+        "cause_seqs",
+        "type",
+        "payload"
+      ],
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sim_time_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "enum": [
+            "02A",
+            "02B"
+          ]
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cause_seqs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "type": {
+          "enum": [
+            "run.created",
+            "command.result",
+            "control.changed",
+            "rules.changed",
+            "plan.confirmed",
+            "route.changed",
+            "fault.changed",
+            "safety.decision",
+            "robot.state",
+            "device.state",
+            "sensor.sample",
+            "task.changed",
+            "point.reached",
+            "action.finished",
+            "alarm.raised",
+            "tick.end"
+          ]
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "const": "run.created"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "seed",
+                "rules_version"
+              ],
+              "properties": {
+                "seed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "rules_version": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "command.result"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "command_id",
+                "input_seq",
+                "kind",
+                "status",
+                "reason"
+              ],
+              "properties": {
+                "command_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "input_seq": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "kind": {
+                  "enum": [
+                    "START",
+                    "PAUSE",
+                    "RESUME",
+                    "STEP",
+                    "SET_SPEED",
+                    "TERMINATE",
+                    "ESTOP",
+                    "RESET_ESTOP",
+                    "RESUME_MISSION",
+                    "SET_FAULT",
+                    "CONFIRM_PLAN",
+                    "SWITCH_RULES",
+                    "INSTALL_ROUTE"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "APPLIED",
+                    "REJECTED"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "control.changed"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "factor"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "READY",
+                    "RUNNING",
+                    "PAUSED",
+                    "TERMINATED"
+                  ]
+                },
+                "factor": {
+                  "enum": [
+                    1,
+                    2,
+                    4
+                  ]
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "rules.changed"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rules_version"
+              ],
+              "properties": {
+                "rules_version": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "plan.confirmed"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "plan"
+              ],
+              "properties": {
+                "plan": {
+                  "$ref": "#/$defs/plan"
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "route.changed"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task_id",
+                "path"
+              ],
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            "source": {
+              "const": "02B"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "fault.changed"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fault",
+                "enabled"
+              ],
+              "properties": {
+                "fault": {
+                  "enum": [
+                    "OVERHEAT",
+                    "DRIFT",
+                    "COMMS_LOSS",
+                    "DRIVE"
+                  ]
+                },
+                "enabled": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "safety.decision"
+            },
+            "payload": {
+              "$ref": "#/$defs/decision"
+            },
+            "source": {
+              "const": "02B"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "robot.state"
+            },
+            "payload": {
+              "$ref": "#/$defs/robot"
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "device.state"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "temp_c",
+                "load_rate",
+                "status"
+              ],
+              "properties": {
+                "temp_c": {
+                  "type": "number"
+                },
+                "load_rate": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "status": {
+                  "enum": [
+                    "ON",
+                    "OFF",
+                    "FAULT"
+                  ]
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "sensor.sample"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sensor",
+                "sample_tick",
+                "values"
+              ],
+              "properties": {
+                "sensor": {
+                  "enum": [
+                    "TEMPERATURE",
+                    "ENVIRONMENT",
+                    "POSE_BATTERY",
+                    "ODOMETRY"
+                  ]
+                },
+                "sample_tick": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "values": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "task.changed"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task_id",
+                "step",
+                "status",
+                "total"
+              ],
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "step": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "status": {
+                  "enum": [
+                    "QUEUED",
+                    "ACTIVE",
+                    "PAUSED",
+                    "BLOCKED",
+                    "DONE",
+                    "CANCELLED"
+                  ]
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "source": {
+              "const": "02B"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "point.reached"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task_id",
+                "point_id",
+                "step"
+              ],
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "point_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "step": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "action.finished"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task_id",
+                "step",
+                "action",
+                "duration_ticks"
+              ],
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "step": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "action": {
+                  "$ref": "#/$defs/action"
+                },
+                "duration_ticks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reading": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "dependentRequired": {
+                "reading": [
+                  "unit"
+                ],
+                "unit": [
+                  "reading"
+                ]
+              },
+              "if": {
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "THERMAL",
+                      "READ"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "reading",
+                  "unit"
+                ]
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "alarm.raised"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "level",
+                "code",
+                "message",
+                "related"
+              ],
+              "properties": {
+                "level": {
+                  "enum": [
+                    "INFO",
+                    "WARN",
+                    "CRITICAL",
+                    "EMERGENCY"
+                  ]
+                },
+                "code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "related": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            "cause_seqs": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "tick.end"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "step_ms"
+              ],
+              "properties": {
+                "step_ms": {
+                  "const": 200
+                }
+              }
+            },
+            "source": {
+              "const": "02A"
+            }
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "sensor.sample"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "oneOf": [
+                  {
+                    "properties": {
+                      "sensor": {
+                        "const": "TEMPERATURE"
+                      },
+                      "values": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "temp_c"
+                        ],
+                        "properties": {
+                          "temp_c": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "sensor": {
+                        "const": "ENVIRONMENT"
+                      },
+                      "values": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "temp_c",
+                          "rh_pct"
+                        ],
+                        "properties": {
+                          "temp_c": {
+                            "type": "number"
+                          },
+                          "rh_pct": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "sensor": {
+                        "const": "POSE_BATTERY"
+                      },
+                      "values": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "x_m",
+                          "y_m",
+                          "heading_rad",
+                          "battery_pct"
+                        ],
+                        "properties": {
+                          "x_m": {
+                            "type": "number"
+                          },
+                          "y_m": {
+                            "type": "number"
+                          },
+                          "heading_rad": {
+                            "type": "number"
+                          },
+                          "battery_pct": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "sensor": {
+                        "const": "ODOMETRY"
+                      },
+                      "values": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "x_m",
+                          "y_m",
+                          "heading_rad"
+                        ],
+                        "properties": {
+                          "x_m": {
+                            "type": "number"
+                          },
+                          "y_m": {
+                            "type": "number"
+                          },
+                          "heading_rad": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

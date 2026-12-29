@@ -1,0 +1,9 @@
+/build/
+/CMakeUserPresets.json
+/02A-本机工具链管理.md
+/compile_commands.json
+/.cache/
+/.temp/
+*.gcda
+*.gcno
+*.gcov

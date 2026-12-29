@@ -1,0 +1,3 @@
+﻿解压后请先打开 docs/三方协作/README.md。
+本版待三人书面确认，保留原始目录结构以便使用相对链接。
+从解压根目录运行 python -B contracts/v1/verify.py。

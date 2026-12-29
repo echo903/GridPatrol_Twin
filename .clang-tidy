@@ -1,0 +1,1 @@
+Checks: '-*,clang-analyzer-*,google-build-using-namespace,google-explicit-constructor,google-global-names-in-headers,google-runtime-int,google-runtime-operator'
