@@ -12,3 +12,8 @@
 [输入命令](../contracts/v1/examples/commands.jsonl) · [预期结果](../contracts/v1/examples/expected.json) · [实机验证计划](../docs/integration/README.md)
 
 后续接入真实模块时，请保留原始片段作为回归输入。真实引擎还要输出完整采样和每步判断，事件总数可以多于手写片段。
+
+
+## 离线终止与补读
+
+[终止片段](../contracts/v1/examples/termination.jsonl) 仅用于扩展测试。把它接在 demo-block 原始 9 条后，对照 [protocol.json](../contracts/v1/examples/protocol.json) 验证第 11 条进入终止、第 12 条才封存。模拟同时恢复 demo-ok，验证跨运行隔离、错误确认和无关告警前因。原始 9 条与 13 条用例保持不变。

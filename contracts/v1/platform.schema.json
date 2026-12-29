@@ -224,7 +224,8 @@
         },
         "seed": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 9007199254740991
         },
         "width_m": {
           "type": "number",
@@ -385,7 +386,8 @@
         },
         "revision": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "maximum": 9007199254740991
         },
         "scene_id": {
           "type": "string",
@@ -414,7 +416,8 @@
             "properties": {
               "no": {
                 "type": "integer",
-                "minimum": 1
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "action": {
                 "$ref": "#/$defs/action"
@@ -528,7 +531,8 @@
         },
         "expected_tick": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 9007199254740991
         },
         "kind": {
           "enum": [
@@ -782,7 +786,8 @@
                 },
                 "based_on_tick": {
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 0,
+                  "maximum": 9007199254740991
                 },
                 "rules_version": {
                   "type": "string",
@@ -797,15 +802,18 @@
                 },
                 "revision": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "maximum": 9007199254740991
                 },
                 "step": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "maximum": 9007199254740991
                 },
                 "request_seq": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "maximum": 9007199254740991
                 }
               }
             }
@@ -843,15 +851,18 @@
         },
         "seq": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "maximum": 9007199254740991
         },
         "tick": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 9007199254740991
         },
         "sim_time_ms": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 9007199254740991
         },
         "source": {
           "enum": [
@@ -867,7 +878,8 @@
           "type": "array",
           "items": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "maximum": 9007199254740991
           },
           "minItems": 0,
           "uniqueItems": true
@@ -912,7 +924,8 @@
               "properties": {
                 "seed": {
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 0,
+                  "maximum": 9007199254740991
                 },
                 "rules_version": {
                   "type": "string",
@@ -931,52 +944,7 @@
               "const": "command.result"
             },
             "payload": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "command_id",
-                "input_seq",
-                "kind",
-                "status",
-                "reason"
-              ],
-              "properties": {
-                "command_id": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "input_seq": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "kind": {
-                  "enum": [
-                    "START",
-                    "PAUSE",
-                    "RESUME",
-                    "STEP",
-                    "SET_SPEED",
-                    "TERMINATE",
-                    "ESTOP",
-                    "RESET_ESTOP",
-                    "RESUME_MISSION",
-                    "SET_FAULT",
-                    "CONFIRM_PLAN",
-                    "SWITCH_RULES",
-                    "INSTALL_ROUTE"
-                  ]
-                },
-                "status": {
-                  "enum": [
-                    "APPLIED",
-                    "REJECTED"
-                  ]
-                },
-                "reason": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              }
+              "$ref": "#/$defs/CommandPayload"
             },
             "source": {
               "const": "02A"
@@ -1100,25 +1068,7 @@
               "const": "fault.changed"
             },
             "payload": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "fault",
-                "enabled"
-              ],
-              "properties": {
-                "fault": {
-                  "enum": [
-                    "OVERHEAT",
-                    "DRIFT",
-                    "COMMS_LOSS",
-                    "DRIVE"
-                  ]
-                },
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
+              "$ref": "#/$defs/FaultPayload"
             },
             "source": {
               "const": "02A"
@@ -1157,30 +1107,7 @@
               "const": "device.state"
             },
             "payload": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "temp_c",
-                "load_rate",
-                "status"
-              ],
-              "properties": {
-                "temp_c": {
-                  "type": "number"
-                },
-                "load_rate": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 1
-                },
-                "status": {
-                  "enum": [
-                    "ON",
-                    "OFF",
-                    "FAULT"
-                  ]
-                }
-              }
+              "$ref": "#/$defs/DevicePayload"
             },
             "source": {
               "const": "02A"
@@ -1193,34 +1120,7 @@
               "const": "sensor.sample"
             },
             "payload": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "sensor",
-                "sample_tick",
-                "values"
-              ],
-              "properties": {
-                "sensor": {
-                  "enum": [
-                    "TEMPERATURE",
-                    "ENVIRONMENT",
-                    "POSE_BATTERY",
-                    "ODOMETRY"
-                  ]
-                },
-                "sample_tick": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "values": {
-                  "type": "object",
-                  "minProperties": 1,
-                  "additionalProperties": {
-                    "type": "number"
-                  }
-                }
-              }
+              "$ref": "#/$defs/SensorPayload"
             },
             "source": {
               "const": "02A"
@@ -1233,38 +1133,7 @@
               "const": "task.changed"
             },
             "payload": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "task_id",
-                "step",
-                "status",
-                "total"
-              ],
-              "properties": {
-                "task_id": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "step": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "status": {
-                  "enum": [
-                    "QUEUED",
-                    "ACTIVE",
-                    "PAUSED",
-                    "BLOCKED",
-                    "DONE",
-                    "CANCELLED"
-                  ]
-                },
-                "total": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              }
+              "$ref": "#/$defs/TaskPayload"
             },
             "source": {
               "const": "02B"
@@ -1295,7 +1164,8 @@
                 },
                 "step": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "maximum": 9007199254740991
                 }
               }
             },
@@ -1325,14 +1195,16 @@
                 },
                 "step": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "maximum": 9007199254740991
                 },
                 "action": {
                   "$ref": "#/$defs/action"
                 },
                 "duration_ticks": {
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 0,
+                  "maximum": 9007199254740991
                 },
                 "reading": {
                   "type": "number"
@@ -1396,8 +1268,14 @@
                   ]
                 },
                 "code": {
-                  "type": "string",
-                  "minLength": 1
+                  "enum": [
+                    "TASK_BLOCKED",
+                    "OVERHEAT",
+                    "DRIFT_RISK",
+                    "COMMS_LOSS",
+                    "DRIVE",
+                    "RUNNER_ERROR"
+                  ]
                 },
                 "message": {
                   "type": "string",
@@ -1409,12 +1287,48 @@
                     "type": "string",
                     "minLength": 1
                   },
-                  "minItems": 1
+                  "minItems": 1,
+                  "uniqueItems": true
                 }
               }
             },
             "cause_seqs": {
               "minItems": 1
+            },
+            "source": {
+              "enum": [
+                "02A",
+                "02B"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "payload": {
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "TASK_BLOCKED",
+                      "OVERHEAT",
+                      "DRIFT_RISK"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "const": "02B"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source": {
+                "const": "02A"
+              }
             }
           }
         },
@@ -1440,125 +1354,1903 @@
             }
           }
         }
+      ]
+    },
+    "CommandPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command_id",
+        "input_seq",
+        "kind",
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "command_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "kind": {
+          "enum": [
+            "START",
+            "PAUSE",
+            "RESUME",
+            "STEP",
+            "SET_SPEED",
+            "TERMINATE",
+            "ESTOP",
+            "RESET_ESTOP",
+            "RESUME_MISSION",
+            "SET_FAULT",
+            "CONFIRM_PLAN",
+            "SWITCH_RULES",
+            "INSTALL_ROUTE"
+          ]
+        },
+        "status": {
+          "enum": [
+            "APPLIED",
+            "REJECTED"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "FaultPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fault",
+        "enabled"
+      ],
+      "properties": {
+        "fault": {
+          "enum": [
+            "OVERHEAT",
+            "DRIFT",
+            "COMMS_LOSS",
+            "DRIVE"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "DevicePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temp_c",
+        "load_rate",
+        "status"
+      ],
+      "properties": {
+        "temp_c": {
+          "type": "number"
+        },
+        "load_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "status": {
+          "enum": [
+            "ON",
+            "OFF",
+            "FAULT"
+          ]
+        }
+      }
+    },
+    "SensorPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sensor",
+        "sample_tick",
+        "values"
+      ],
+      "properties": {
+        "sensor": {
+          "enum": [
+            "TEMPERATURE",
+            "ENVIRONMENT",
+            "POSE_BATTERY",
+            "ODOMETRY"
+          ]
+        },
+        "sample_tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "values": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "sensor": {
+              "const": "TEMPERATURE"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "temp_c"
+              ],
+              "properties": {
+                "temp_c": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "sensor": {
+              "const": "ENVIRONMENT"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "temp_c",
+                "rh_pct"
+              ],
+              "properties": {
+                "temp_c": {
+                  "type": "number"
+                },
+                "rh_pct": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "sensor": {
+              "const": "POSE_BATTERY"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x_m",
+                "y_m",
+                "heading_rad",
+                "battery_pct"
+              ],
+              "properties": {
+                "x_m": {
+                  "type": "number"
+                },
+                "y_m": {
+                  "type": "number"
+                },
+                "heading_rad": {
+                  "type": "number"
+                },
+                "battery_pct": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "sensor": {
+              "const": "ODOMETRY"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x_m",
+                "y_m",
+                "heading_rad"
+              ],
+              "properties": {
+                "x_m": {
+                  "type": "number"
+                },
+                "y_m": {
+                  "type": "number"
+                },
+                "heading_rad": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "TaskPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "step",
+        "status",
+        "total"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "enum": [
+            "QUEUED",
+            "ACTIVE",
+            "PAUSED",
+            "BLOCKED",
+            "DONE",
+            "CANCELLED"
+          ]
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "command_id",
+        "input_seq",
+        "effective_tick",
+        "status"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "effective_tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "const": "ACCEPTED"
+        }
+      }
+    },
+    "CommandStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt",
+        "result"
+      ],
+      "properties": {
+        "receipt": {
+          "$ref": "#/$defs/Receipt"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/event"
+                },
+                {
+                  "properties": {
+                    "type": {
+                      "const": "command.result"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "PendingRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_seq",
+        "task_id",
+        "step",
+        "revision",
+        "based_on_tick",
+        "rules_version",
+        "start",
+        "target"
+      ],
+      "properties": {
+        "request_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "based_on_tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "$ref": "#/$defs/point"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "scene_id",
+        "run_id",
+        "mode",
+        "tick",
+        "H",
+        "T",
+        "ack_seq",
+        "archive",
+        "pending_route"
+      ],
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "READY",
+            "RUNNING",
+            "PAUSED",
+            "TERMINATED"
+          ]
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "H": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "T": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ack_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "archive": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "PURGED"
+          ]
+        },
+        "pending_route": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PendingRoute"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "TERMINATED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "T": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "pending_route": {
+            "const": null
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "T": {
+            "const": null
+          },
+          "archive": {
+            "enum": [
+              "AVAILABLE",
+              "UNAVAILABLE"
+            ]
+          }
+        }
+      }
+    },
+    "PersistAck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "contiguous_seq"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contiguous_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "BrowserAck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "run_id",
+        "last_seq"
+      ],
+      "properties": {
+        "op": {
+          "const": "ACK"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "RunPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Status"
+          },
+          "maxItems": 1000
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "next_cursor",
+        "through_seq",
+        "has_more"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "maxItems": 1000
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "through_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "has_more": {
+          "type": "boolean"
+        }
+      },
+      "if": {
+        "properties": {
+          "has_more": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_cursor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "items": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "next_cursor": {
+            "const": null
+          }
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "reason",
+        "retryable"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_SCENE",
+            "INVALID_COMMAND",
+            "INVALID_CURSOR",
+            "INVALID_STATE",
+            "VERSION_CONFLICT",
+            "COMMAND_CONFLICT",
+            "UNKNOWN_VERSION",
+            "RUN_NOT_FOUND",
+            "EVENT_NOT_FOUND",
+            "COMMAND_NOT_FOUND",
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "ARCHIVE_UNAVAILABLE",
+            "ARCHIVE_GONE",
+            "ACK_OUT_OF_RANGE",
+            "ACK_REGRESSION",
+            "RULE_COMPILE_FAILED",
+            "ROUTE_NOT_FOUND",
+            "GUARD_TIMEOUT",
+            "INTERNAL_ERROR",
+            "REPORT_NOT_FOUND",
+            "PLAN_NOT_FOUND",
+            "USER_NOT_FOUND",
+            "SCENE_NOT_FOUND",
+            "COMMAND_PENDING"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+        },
+        "command_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "code": {
+            "enum": [
+              "INVALID_SCENE",
+              "INVALID_COMMAND"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "path"
+        ]
+      }
+    },
+    "Mission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan",
+        "step",
+        "status",
+        "remaining_ticks",
+        "path",
+        "path_index"
+      ],
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/plan"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "enum": [
+            "QUEUED",
+            "ACTIVE",
+            "PAUSED",
+            "BLOCKED",
+            "DONE",
+            "CANCELLED"
+          ]
+        },
+        "remaining_ticks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "path_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "Observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene_id",
+        "run_id",
+        "tick",
+        "next_tick",
+        "rules_version",
+        "robot",
+        "devices",
+        "samples",
+        "missing_heartbeats",
+        "faults",
+        "mission",
+        "refs"
+      ],
+      "properties": {
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "next_tick": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "robot": {
+          "$ref": "#/$defs/robot"
+        },
+        "devices": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/DevicePayload"
+          },
+          "propertyNames": {
+            "minLength": 1
+          }
+        },
+        "samples": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/SensorPayload"
+            },
+            "propertyNames": {
+              "minLength": 1
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          }
+        },
+        "missing_heartbeats": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "faults": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target",
+              "fault"
+            ],
+            "properties": {
+              "target": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fault": {
+                "enum": [
+                  "OVERHEAT",
+                  "DRIFT",
+                  "COMMS_LOSS",
+                  "DRIVE"
+                ]
+              }
+            }
+          }
+        },
+        "mission": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Mission"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "Candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "step",
+        "action",
+        "target",
+        "speed_mps",
+        "heading_rad",
+        "hv_mode",
+        "remaining_ticks",
+        "segment",
+        "forecast"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "speed_mps": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "heading_rad": {
+          "type": "number"
+        },
+        "hv_mode": {
+          "type": "boolean"
+        },
+        "remaining_ticks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "segment": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "forecast": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 25,
+          "maxItems": 25
+        }
+      }
+    },
+    "ResumePoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "revision",
+        "step",
+        "reached",
+        "charged",
+        "completed_steps",
+        "remaining_ticks",
+        "route_revision"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "reached": {
+          "type": "boolean"
+        },
+        "charged": {
+          "type": "boolean"
+        },
+        "completed_steps": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "uniqueItems": true
+        },
+        "remaining_ticks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "route_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "GuardResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approved",
+        "drafts",
+        "checkpoint"
+      ],
+      "properties": {
+        "approved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Candidate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drafts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlannerDraft"
+          }
+        },
+        "checkpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResumePoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "EngineSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "scene_id",
+        "run_id",
+        "through_seq",
+        "tick",
+        "scene_version",
+        "rules_version",
+        "kind",
+        "robot",
+        "devices",
+        "samples",
+        "faults",
+        "control"
+      ],
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "through_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "scene_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "ENGINE"
+        },
+        "robot": {
+          "$ref": "#/$defs/robot"
+        },
+        "devices": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/DevicePayload"
+          },
+          "propertyNames": {
+            "minLength": 1
+          }
+        },
+        "samples": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/SensorPayload"
+            },
+            "propertyNames": {
+              "minLength": 1
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          }
+        },
+        "faults": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target",
+              "fault"
+            ],
+            "properties": {
+              "target": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fault": {
+                "enum": [
+                  "OVERHEAT",
+                  "DRIFT",
+                  "COMMS_LOSS",
+                  "DRIVE"
+                ]
+              }
+            }
+          }
+        },
+        "control": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "factor"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "READY",
+                "RUNNING",
+                "PAUSED",
+                "TERMINATED"
+              ]
+            },
+            "factor": {
+              "enum": [
+                1,
+                2,
+                4
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ReplaySnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "scene_id",
+        "run_id",
+        "through_seq",
+        "tick",
+        "scene_version",
+        "rules_version",
+        "kind",
+        "engine",
+        "tasks",
+        "paths",
+        "alarms",
+        "plan_revisions",
+        "trajectory_seqs",
+        "audit_cutoff"
+      ],
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "through_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "scene_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "REPLAY"
+        },
+        "engine": {
+          "$ref": "#/$defs/EngineSnapshot"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TaskPayload"
+          }
+        },
+        "paths": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/point"
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          }
+        },
+        "alarms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seq",
+              "acknowledged"
+            ],
+            "properties": {
+              "seq": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "acknowledged": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "plan_revisions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "propertyNames": {
+            "minLength": 1
+          }
+        },
+        "trajectory_seqs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "uniqueItems": true
+        },
+        "audit_cutoff": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "WorkerRequest": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "op",
+            "body"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "const": "CREATE"
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "scene",
+                "run_id",
+                "rules_version"
+              ],
+              "properties": {
+                "scene": {
+                  "$ref": "#/$defs/scene"
+                },
+                "run_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rules_version": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "op",
+            "body"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "const": "SUBMIT"
+            },
+            "body": {
+              "$ref": "#/$defs/command"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "op",
+            "body"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "const": "STATUS"
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "run_id"
+              ],
+              "properties": {
+                "run_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "op",
+            "body"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "const": "COMMAND_STATUS"
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "run_id",
+                "command_id"
+              ],
+              "properties": {
+                "run_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "command_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "op",
+            "body"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "const": "LIST_RUNS"
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "cursor"
+              ],
+              "properties": {
+                "cursor": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000,
+                  "default": 200
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "op",
+            "body"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "const": "ACK_PERSISTED"
+            },
+            "body": {
+              "$ref": "#/$defs/PersistAck"
+            }
+          }
+        }
+      ]
+    },
+    "WorkerResponse": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "ok",
+            "body"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ok": {
+              "const": true
+            },
+            "body": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Receipt"
+                },
+                {
+                  "$ref": "#/$defs/Status"
+                },
+                {
+                  "$ref": "#/$defs/RunPage"
+                },
+                {
+                  "$ref": "#/$defs/CommandStatus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "ok",
+            "error"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ok": {
+              "const": false
+            },
+            "error": {
+              "$ref": "#/$defs/Error"
+            }
+          }
+        }
+      ]
+    },
+    "PlannerDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_id",
+        "source",
+        "type",
+        "entity_id",
+        "payload",
+        "parents"
+      ],
+      "properties": {
+        "local_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "const": "02B"
+        },
+        "type": {
+          "enum": [
+            "safety.decision",
+            "route.changed",
+            "task.changed",
+            "alarm.raised"
+          ]
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": {
+          "type": "object"
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "seq"
+                ],
+                "properties": {
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "local_id"
+                ],
+                "properties": {
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/event/oneOf/5"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/7"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/11"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/14"
+        }
       ],
       "allOf": [
         {
           "if": {
             "properties": {
               "type": {
-                "const": "sensor.sample"
+                "const": "alarm.raised"
               }
             }
           },
           "then": {
             "properties": {
-              "payload": {
-                "oneOf": [
-                  {
-                    "properties": {
-                      "sensor": {
-                        "const": "TEMPERATURE"
-                      },
-                      "values": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "required": [
-                          "temp_c"
-                        ],
-                        "properties": {
-                          "temp_c": {
-                            "type": "number"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "properties": {
-                      "sensor": {
-                        "const": "ENVIRONMENT"
-                      },
-                      "values": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "required": [
-                          "temp_c",
-                          "rh_pct"
-                        ],
-                        "properties": {
-                          "temp_c": {
-                            "type": "number"
-                          },
-                          "rh_pct": {
-                            "type": "number"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "properties": {
-                      "sensor": {
-                        "const": "POSE_BATTERY"
-                      },
-                      "values": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "required": [
-                          "x_m",
-                          "y_m",
-                          "heading_rad",
-                          "battery_pct"
-                        ],
-                        "properties": {
-                          "x_m": {
-                            "type": "number"
-                          },
-                          "y_m": {
-                            "type": "number"
-                          },
-                          "heading_rad": {
-                            "type": "number"
-                          },
-                          "battery_pct": {
-                            "type": "number"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "properties": {
-                      "sensor": {
-                        "const": "ODOMETRY"
-                      },
-                      "values": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "required": [
-                          "x_m",
-                          "y_m",
-                          "heading_rad"
-                        ],
-                        "properties": {
-                          "x_m": {
-                            "type": "number"
-                          },
-                          "y_m": {
-                            "type": "number"
-                          },
-                          "heading_rad": {
-                            "type": "number"
-                          }
-                        }
-                      }
-                    }
-                  }
-                ]
+              "parents": {
+                "minItems": 1
               }
             }
           }
         }
+      ]
+    },
+    "EngineDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_id",
+        "source",
+        "type",
+        "entity_id",
+        "payload",
+        "parents"
+      ],
+      "properties": {
+        "local_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "const": "02A"
+        },
+        "type": {
+          "enum": [
+            "run.created",
+            "command.result",
+            "control.changed",
+            "rules.changed",
+            "plan.confirmed",
+            "fault.changed",
+            "robot.state",
+            "device.state",
+            "sensor.sample",
+            "point.reached",
+            "action.finished",
+            "alarm.raised",
+            "tick.end"
+          ]
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": {
+          "type": "object"
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "seq"
+                ],
+                "properties": {
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "local_id"
+                ],
+                "properties": {
+                  "local_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/event/oneOf/0"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/1"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/2"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/3"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/4"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/6"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/8"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/9"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/10"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/12"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/13"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/14"
+        },
+        {
+          "$ref": "#/$defs/event/oneOf/15"
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "alarm.raised"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parents": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Draft": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/EngineDraft"
+        },
+        {
+          "$ref": "#/$defs/PlannerDraft"
+        }
+      ]
+    },
+    "PrecheckResult": {
+      "type": "object",
+      "properties": {
+        "blocked_step": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drafts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PlannerDraft"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "blocked_step",
+        "drafts"
+      ]
+    },
+    "RunManifest": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scene_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective_scene": {
+          "$ref": "#/$defs/scene"
+        },
+        "contract_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "initial_rules_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "scene_version",
+        "effective_scene",
+        "contract_revision",
+        "initial_rules_version"
+      ]
+    },
+    "Progress": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "PROGRESS"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "through_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "run_id",
+        "tick",
+        "through_seq"
+      ]
+    },
+    "RouteNeeded": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "ROUTE_NEEDED"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "run_id",
+        "request_seq"
       ]
     }
   }

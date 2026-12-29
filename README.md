@@ -60,7 +60,10 @@ PASS S30: 30 devices, 10 points
 PASS demo-ok: 13 events, {'arrivals': 1, 'alarms': 0, 'blocks': 0}
 PASS demo-block: 9 events, {'arrivals': 0, 'alarms': 1, 'blocks': 1}
 PASS 12 negative protocol cases
+PASS v0.4: protocol objects, alert evidence and two-run recovery fixtures
 ```
+
+[v0.4 草案](contracts/v1/README.md) 新增四份接口附件、[进程交接示例](contracts/v1/examples/protocol.json)与离线终止补读测试。
 
 这些结果来自手写样例。它们检查结构、部分跨事件约束和预期统计。实际仿真、安全不变量、并发和性能需要在模块实现后单独测试。
 
