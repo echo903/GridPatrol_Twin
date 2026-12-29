@@ -1,0 +1,53 @@
+{
+  "description": "用于三方协议校验的手写样例，非物理引擎实测输出。场景覆盖值在创建前生效。",
+  "cases": [
+    {
+      "run_id": "demo-ok",
+      "initial_rh_pct": 60,
+      "through_seq": 13,
+      "report": {
+        "arrivals": 1,
+        "alarms": 0,
+        "blocks": 0
+      },
+      "resume_after": 7,
+      "expected_suffix": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "expected_task_status": "ACTIVE"
+    },
+    {
+      "run_id": "demo-block",
+      "initial_rh_pct": 85,
+      "through_seq": 9,
+      "report": {
+        "arrivals": 0,
+        "alarms": 1,
+        "blocks": 1
+      },
+      "resume_after": 5,
+      "expected_suffix": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "expected_task_status": "BLOCKED",
+      "alarm_seq": 9,
+      "ancestors": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

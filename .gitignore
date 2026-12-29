@@ -1,0 +1,60 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Web and compilation
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Generated runtime data. Shared JSONL examples stay under contracts/.
+runtime/
+logs/
+*.log
+*.sqlite*
+*.db
+*.db-*
+*.db.*
+*.dump
+*.sql.gz
+artifacts/
+tmp/
+
+# Personal material, local editors and OS
+*.doc
+*.docx
+*.pptx
+*.pdf
+*.zip
+*.7z
+*.rar
+~$*
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp

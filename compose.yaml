@@ -1,0 +1,7 @@
+# This one-shot service checks the shared fixtures, without starting the platform.
+services:
+  contracts:
+    build:
+      context: ./contracts/v1
+    network_mode: none
+    read_only: true
