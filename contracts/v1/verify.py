@@ -5,6 +5,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, ValidationError
 
+from protocol_checks import check_alert, check_protocol
+
 ROOT = Path(__file__).resolve().parent
 EXAMPLES = ROOT / "examples"
 
@@ -42,7 +44,13 @@ def validate_scene(scene):
     print(f"PASS {scene['scene_id']}: {len(equipment)} devices, {len(scene['points'])} points")
 
 
-def validate_stream(events, run, scene_id):
+def validate_stream(events, run, scene_id, rules=None):
+    # Only the teaching fixtures use this small versioned rule catalog.
+    scene = read(EXAMPLES / "scene.json")
+    rules = rules if rules is not None else read(EXAMPLES / "rule-limits.json")
+    check(scene["scene_id"] == scene_id and events and events[0]["type"] == "run.created", "unknown fixture")
+    version = None
+    commands, inputs = set(), set()
     for seq, event in enumerate(events, 1):
         VALIDATORS["event"].validate(event)
         label = f"{run} seq={seq}"
@@ -52,8 +60,25 @@ def validate_stream(events, run, scene_id):
         if seq > 1:
             check(event["tick"] >= events[seq - 2]["tick"], label + " reversed tick")
         check(all(0 < parent < seq for parent in event["cause_seqs"]), label + " cause")
+        t, payload = event["type"], event["payload"]
+        if t in {"run.created", "rules.changed"}:
+            check(t != "run.created" or seq == 1, "duplicate creation")
+            version = payload["rules_version"]
+            check(version in rules, "unknown rule version")
+        elif t == "command.result":
+            check(payload["command_id"] not in commands and payload["input_seq"] not in inputs,
+                  "duplicate command or input")
+            commands.add(payload["command_id"])
+            inputs.add(payload["input_seq"])
+        elif t == "safety.decision":
+            check(payload["rules_version"] == version, "inactive rule")
+            check(payload["verdict"] != "BLOCK" or payload["action"] == "REJECT", "unsafe decision")
+        elif t == "plan.confirmed":
+            plan = payload["plan"]
+            check(plan["rules_version"] == version and plan["scene_id"] == scene_id
+                  and plan["plan_id"] == event["entity_id"], "invalid confirmation")
         if event["type"] == "alarm.raised":
-            check(event["cause_seqs"], label + " missing cause")
+            check_alert(events, event, scene, rules)
         if event["type"] == "sensor.sample":
             check(event["payload"]["sample_tick"] == event["tick"], label + " sample")
 
@@ -163,3 +188,4 @@ if __name__ == "__main__":
     for case in cases:
         stream = verify_case(case, scene, commands)
     negative_checks(stream)
+    check_protocol(SCHEMA, read, rows, EXAMPLES, validate_stream)

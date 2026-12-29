@@ -1,0 +1,695 @@
+{
+  "Receipt": {
+    "run_id": "demo-block",
+    "command_id": "cmd-end",
+    "input_seq": 3,
+    "effective_tick": 0,
+    "status": "ACCEPTED"
+  },
+  "Status": {
+    "v": "1.0",
+    "scene_id": "S01",
+    "run_id": "demo-block",
+    "mode": "TERMINATED",
+    "tick": 0,
+    "H": 12,
+    "T": 12,
+    "ack_seq": 5,
+    "archive": "AVAILABLE",
+    "pending_route": null
+  },
+  "RunPage": {
+    "items": [
+      {
+        "v": "1.0",
+        "scene_id": "S01",
+        "run_id": "demo-block",
+        "mode": "TERMINATED",
+        "tick": 0,
+        "H": 12,
+        "T": 12,
+        "ack_seq": 5,
+        "archive": "AVAILABLE",
+        "pending_route": null
+      },
+      {
+        "v": "1.0",
+        "scene_id": "S01",
+        "run_id": "demo-ok",
+        "mode": "RUNNING",
+        "tick": 1,
+        "H": 13,
+        "T": null,
+        "ack_seq": 7,
+        "archive": "AVAILABLE",
+        "pending_route": null
+      }
+    ],
+    "next_cursor": null
+  },
+  "CommandStatus": {
+    "receipt": {
+      "run_id": "demo-block",
+      "command_id": "cmd-end",
+      "input_seq": 3,
+      "effective_tick": 0,
+      "status": "ACCEPTED"
+    },
+    "result": {
+      "v": "1.0",
+      "scene_id": "S01",
+      "run_id": "demo-block",
+      "seq": 10,
+      "tick": 0,
+      "sim_time_ms": 0,
+      "source": "02A",
+      "type": "command.result",
+      "entity_id": "S01",
+      "cause_seqs": [
+        9
+      ],
+      "payload": {
+        "command_id": "cmd-end",
+        "input_seq": 3,
+        "kind": "TERMINATE",
+        "status": "APPLIED",
+        "reason": "OK"
+      }
+    }
+  },
+  "PersistAck": {
+    "run_id": "demo-block",
+    "contiguous_seq": 12
+  },
+  "BrowserAck": {
+    "op": "ACK",
+    "run_id": "demo-block",
+    "last_seq": 4
+  },
+  "Error": {
+    "code": "INVALID_COMMAND",
+    "reason": "倍速仅支持 1、2、4",
+    "retryable": false,
+    "path": "/args/factor",
+    "command_id": "bad-speed"
+  },
+  "Observation": {
+    "scene_id": "S01",
+    "run_id": "demo-block",
+    "robot": {
+      "truth": {
+        "x_m": 6.7,
+        "y_m": 20,
+        "heading_rad": 0
+      },
+      "estimate": {
+        "x_m": 6.7,
+        "y_m": 20,
+        "heading_rad": 0
+      },
+      "speed_mps": 0,
+      "battery_pct": 90,
+      "state": "IDLE",
+      "online": true,
+      "hv_mode": false,
+      "task_id": null
+    },
+    "devices": {
+      "D01": {
+        "temp_c": 52.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D02": {
+        "temp_c": 37.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D03": {
+        "temp_c": 34.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D04": {
+        "temp_c": 32.2,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D05": {
+        "temp_c": 31.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D06": {
+        "temp_c": 40.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D07": {
+        "temp_c": 52.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D08": {
+        "temp_c": 37.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D09": {
+        "temp_c": 34.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D10": {
+        "temp_c": 32.2,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D11": {
+        "temp_c": 31.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D12": {
+        "temp_c": 40.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D13": {
+        "temp_c": 52.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D14": {
+        "temp_c": 37.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D15": {
+        "temp_c": 34.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D16": {
+        "temp_c": 32.2,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D17": {
+        "temp_c": 31.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D18": {
+        "temp_c": 40.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D19": {
+        "temp_c": 52.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D20": {
+        "temp_c": 37.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      }
+    },
+    "samples": {
+      "S01": {
+        "ENVIRONMENT": {
+          "sensor": "ENVIRONMENT",
+          "sample_tick": 0,
+          "values": {
+            "temp_c": 25,
+            "rh_pct": 85
+          }
+        }
+      }
+    },
+    "faults": [],
+    "tick": 0,
+    "next_tick": 1,
+    "rules_version": "R1",
+    "missing_heartbeats": 0,
+    "mission": null,
+    "refs": [
+      5,
+      6
+    ]
+  },
+  "GuardResult": {
+    "approved": null,
+    "checkpoint": null,
+    "drafts": []
+  },
+  "EngineSnapshot": {
+    "v": "1.0",
+    "scene_id": "S01",
+    "run_id": "demo-block",
+    "through_seq": 12,
+    "tick": 0,
+    "scene_version": "S01-rh85",
+    "rules_version": "R1",
+    "kind": "ENGINE",
+    "robot": {
+      "truth": {
+        "x_m": 6.7,
+        "y_m": 20,
+        "heading_rad": 0
+      },
+      "estimate": {
+        "x_m": 6.7,
+        "y_m": 20,
+        "heading_rad": 0
+      },
+      "speed_mps": 0,
+      "battery_pct": 90,
+      "state": "IDLE",
+      "online": true,
+      "hv_mode": false,
+      "task_id": null
+    },
+    "devices": {
+      "D01": {
+        "temp_c": 52.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D02": {
+        "temp_c": 37.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D03": {
+        "temp_c": 34.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D04": {
+        "temp_c": 32.2,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D05": {
+        "temp_c": 31.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D06": {
+        "temp_c": 40.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D07": {
+        "temp_c": 52.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D08": {
+        "temp_c": 37.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D09": {
+        "temp_c": 34.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D10": {
+        "temp_c": 32.2,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D11": {
+        "temp_c": 31.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D12": {
+        "temp_c": 40.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D13": {
+        "temp_c": 52.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D14": {
+        "temp_c": 37.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D15": {
+        "temp_c": 34.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D16": {
+        "temp_c": 32.2,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D17": {
+        "temp_c": 31.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D18": {
+        "temp_c": 40.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D19": {
+        "temp_c": 52.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      },
+      "D20": {
+        "temp_c": 37.0,
+        "load_rate": 0.6,
+        "status": "ON"
+      }
+    },
+    "samples": {
+      "S01": {
+        "ENVIRONMENT": {
+          "sensor": "ENVIRONMENT",
+          "sample_tick": 0,
+          "values": {
+            "temp_c": 25,
+            "rh_pct": 85
+          }
+        }
+      }
+    },
+    "faults": [],
+    "control": {
+      "mode": "TERMINATED",
+      "factor": 1
+    }
+  },
+  "ReplaySnapshot": {
+    "v": "1.0",
+    "scene_id": "S01",
+    "run_id": "demo-block",
+    "through_seq": 12,
+    "tick": 0,
+    "scene_version": "S01-rh85",
+    "rules_version": "R1",
+    "kind": "REPLAY",
+    "engine": {
+      "v": "1.0",
+      "scene_id": "S01",
+      "run_id": "demo-block",
+      "through_seq": 12,
+      "tick": 0,
+      "scene_version": "S01-rh85",
+      "rules_version": "R1",
+      "kind": "ENGINE",
+      "robot": {
+        "truth": {
+          "x_m": 6.7,
+          "y_m": 20,
+          "heading_rad": 0
+        },
+        "estimate": {
+          "x_m": 6.7,
+          "y_m": 20,
+          "heading_rad": 0
+        },
+        "speed_mps": 0,
+        "battery_pct": 90,
+        "state": "IDLE",
+        "online": true,
+        "hv_mode": false,
+        "task_id": null
+      },
+      "devices": {
+        "D01": {
+          "temp_c": 52.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D02": {
+          "temp_c": 37.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D03": {
+          "temp_c": 34.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D04": {
+          "temp_c": 32.2,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D05": {
+          "temp_c": 31.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D06": {
+          "temp_c": 40.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D07": {
+          "temp_c": 52.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D08": {
+          "temp_c": 37.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D09": {
+          "temp_c": 34.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D10": {
+          "temp_c": 32.2,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D11": {
+          "temp_c": 31.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D12": {
+          "temp_c": 40.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D13": {
+          "temp_c": 52.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D14": {
+          "temp_c": 37.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D15": {
+          "temp_c": 34.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D16": {
+          "temp_c": 32.2,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D17": {
+          "temp_c": 31.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D18": {
+          "temp_c": 40.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D19": {
+          "temp_c": 52.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        },
+        "D20": {
+          "temp_c": 37.0,
+          "load_rate": 0.6,
+          "status": "ON"
+        }
+      },
+      "samples": {
+        "S01": {
+          "ENVIRONMENT": {
+            "sensor": "ENVIRONMENT",
+            "sample_tick": 0,
+            "values": {
+              "temp_c": 25,
+              "rh_pct": 85
+            }
+          }
+        }
+      },
+      "faults": [],
+      "control": {
+        "mode": "TERMINATED",
+        "factor": 1
+      }
+    },
+    "tasks": [
+      {
+        "task_id": "T01",
+        "step": 2,
+        "total": 2,
+        "status": "BLOCKED"
+      }
+    ],
+    "paths": {},
+    "alarms": [
+      {
+        "seq": 9,
+        "acknowledged": false
+      }
+    ],
+    "plan_revisions": {
+      "T01": 1
+    },
+    "trajectory_seqs": [],
+    "audit_cutoff": 0
+  },
+  "WorkerRequest": {
+    "id": "req-1",
+    "op": "ACK_PERSISTED",
+    "body": {
+      "run_id": "demo-block",
+      "contiguous_seq": 12
+    }
+  },
+  "WorkerResponse": {
+    "id": "req-1",
+    "ok": true,
+    "body": {
+      "v": "1.0",
+      "scene_id": "S01",
+      "run_id": "demo-block",
+      "mode": "TERMINATED",
+      "tick": 0,
+      "H": 12,
+      "T": 12,
+      "ack_seq": 12,
+      "archive": "AVAILABLE",
+      "pending_route": null
+    }
+  },
+  "command": {
+    "v": "1.0",
+    "scene_id": "S01",
+    "run_id": "demo-block",
+    "command_id": "cmd-end",
+    "expected_tick": 0,
+    "kind": "TERMINATE",
+    "args": {}
+  },
+  "PrecheckResult": {
+    "blocked_step": 2,
+    "drafts": [
+      {
+        "local_id": "deny",
+        "parents": [
+          {
+            "seq": 5
+          },
+          {
+            "seq": 6
+          }
+        ],
+        "type": "safety.decision",
+        "source": "02B",
+        "entity_id": "R1",
+        "payload": {
+          "rule_id": "HUM-THERMAL",
+          "rules_version": "R1",
+          "verdict": "BLOCK",
+          "reason": "HIGH_HUMIDITY",
+          "metric": "humidity",
+          "value": 85,
+          "limit": 80,
+          "unit": "%RH",
+          "task_id": "T01",
+          "action": "REJECT"
+        }
+      },
+      {
+        "local_id": "blocked",
+        "parents": [
+          {
+            "local_id": "deny"
+          }
+        ],
+        "type": "task.changed",
+        "source": "02B",
+        "entity_id": "T01",
+        "payload": {
+          "task_id": "T01",
+          "step": 2,
+          "total": 2,
+          "status": "BLOCKED"
+        }
+      },
+      {
+        "local_id": "warn",
+        "parents": [
+          {
+            "local_id": "deny"
+          },
+          {
+            "local_id": "blocked"
+          }
+        ],
+        "type": "alarm.raised",
+        "source": "02B",
+        "entity_id": "R1",
+        "payload": {
+          "level": "WARN",
+          "code": "TASK_BLOCKED",
+          "message": "环境湿度超过测温准入阈值，任务已拦截",
+          "related": [
+            "T01",
+            "D01",
+            "P01"
+          ]
+        }
+      }
+    ]
+  },
+  "EngineDraft": {
+    "local_id": "env",
+    "parents": [
+      {
+        "seq": 1
+      }
+    ],
+    "type": "sensor.sample",
+    "source": "02A",
+    "entity_id": "S01",
+    "payload": {
+      "sensor": "ENVIRONMENT",
+      "sample_tick": 0,
+      "values": {
+        "temp_c": 25,
+        "rh_pct": 85
+      }
+    }
+  }
+}

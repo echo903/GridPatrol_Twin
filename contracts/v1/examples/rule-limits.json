@@ -1,0 +1,7 @@
+{
+  "R1": {
+    "HUM-THERMAL": 80,
+    "HUM-PHOTO": 80,
+    "TEMP-OVER": 55
+  }
+}
