@@ -1,0 +1,525 @@
+{
+  "v": "1.0",
+  "scene_id": "S01",
+  "seed": 20261105,
+  "width_m": 120,
+  "height_m": 80,
+  "grid_m": 0.1,
+  "devices": [
+    {
+      "id": "D01",
+      "name": "01号主变压器",
+      "kind": "TRANSFORMER",
+      "kv": 110,
+      "center": {
+        "x_m": 15,
+        "y_m": 20
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 45
+    },
+    {
+      "id": "D02",
+      "name": "02号断路器",
+      "kind": "BREAKER",
+      "kv": 35,
+      "center": {
+        "x_m": 37,
+        "y_m": 20
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 20
+    },
+    {
+      "id": "D03",
+      "name": "03号隔离开关",
+      "kind": "DISCONNECTOR",
+      "kv": 10,
+      "center": {
+        "x_m": 59,
+        "y_m": 20
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 15
+    },
+    {
+      "id": "D04",
+      "name": "04号母线",
+      "kind": "BUSBAR",
+      "kv": 220,
+      "center": {
+        "x_m": 81,
+        "y_m": 20
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 12
+    },
+    {
+      "id": "D05",
+      "name": "05号避雷器",
+      "kind": "ARRESTER",
+      "kv": 500,
+      "center": {
+        "x_m": 103,
+        "y_m": 20
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 10
+    },
+    {
+      "id": "D06",
+      "name": "06号开关柜",
+      "kind": "CABINET",
+      "kv": 110,
+      "center": {
+        "x_m": 15,
+        "y_m": 36
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 25
+    },
+    {
+      "id": "D07",
+      "name": "07号主变压器",
+      "kind": "TRANSFORMER",
+      "kv": 35,
+      "center": {
+        "x_m": 37,
+        "y_m": 36
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 45
+    },
+    {
+      "id": "D08",
+      "name": "08号断路器",
+      "kind": "BREAKER",
+      "kv": 10,
+      "center": {
+        "x_m": 59,
+        "y_m": 36
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 20
+    },
+    {
+      "id": "D09",
+      "name": "09号隔离开关",
+      "kind": "DISCONNECTOR",
+      "kv": 220,
+      "center": {
+        "x_m": 81,
+        "y_m": 36
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 15
+    },
+    {
+      "id": "D10",
+      "name": "10号母线",
+      "kind": "BUSBAR",
+      "kv": 500,
+      "center": {
+        "x_m": 103,
+        "y_m": 36
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 12
+    },
+    {
+      "id": "D11",
+      "name": "11号避雷器",
+      "kind": "ARRESTER",
+      "kv": 110,
+      "center": {
+        "x_m": 15,
+        "y_m": 52
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 10
+    },
+    {
+      "id": "D12",
+      "name": "12号开关柜",
+      "kind": "CABINET",
+      "kv": 35,
+      "center": {
+        "x_m": 37,
+        "y_m": 52
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 25
+    },
+    {
+      "id": "D13",
+      "name": "13号主变压器",
+      "kind": "TRANSFORMER",
+      "kv": 10,
+      "center": {
+        "x_m": 59,
+        "y_m": 52
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 45
+    },
+    {
+      "id": "D14",
+      "name": "14号断路器",
+      "kind": "BREAKER",
+      "kv": 220,
+      "center": {
+        "x_m": 81,
+        "y_m": 52
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 20
+    },
+    {
+      "id": "D15",
+      "name": "15号隔离开关",
+      "kind": "DISCONNECTOR",
+      "kv": 500,
+      "center": {
+        "x_m": 103,
+        "y_m": 52
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 15
+    },
+    {
+      "id": "D16",
+      "name": "16号母线",
+      "kind": "BUSBAR",
+      "kv": 110,
+      "center": {
+        "x_m": 15,
+        "y_m": 68
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 12
+    },
+    {
+      "id": "D17",
+      "name": "17号避雷器",
+      "kind": "ARRESTER",
+      "kv": 35,
+      "center": {
+        "x_m": 37,
+        "y_m": 68
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 10
+    },
+    {
+      "id": "D18",
+      "name": "18号开关柜",
+      "kind": "CABINET",
+      "kv": 10,
+      "center": {
+        "x_m": 59,
+        "y_m": 68
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 25
+    },
+    {
+      "id": "D19",
+      "name": "19号主变压器",
+      "kind": "TRANSFORMER",
+      "kv": 220,
+      "center": {
+        "x_m": 81,
+        "y_m": 68
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 45
+    },
+    {
+      "id": "D20",
+      "name": "20号断路器",
+      "kind": "BREAKER",
+      "kv": 500,
+      "center": {
+        "x_m": 103,
+        "y_m": 68
+      },
+      "width_m": 4,
+      "height_m": 4,
+      "status": "ON",
+      "load_rate": 0.6,
+      "base_rise_k": 20
+    }
+  ],
+  "points": [
+    {
+      "id": "P01",
+      "device_id": "D01",
+      "at": {
+        "x_m": 7,
+        "y_m": 20
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    },
+    {
+      "id": "P02",
+      "device_id": "D02",
+      "at": {
+        "x_m": 29,
+        "y_m": 20
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    },
+    {
+      "id": "P03",
+      "device_id": "D03",
+      "at": {
+        "x_m": 51,
+        "y_m": 20
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    },
+    {
+      "id": "P04",
+      "device_id": "D04",
+      "at": {
+        "x_m": 73,
+        "y_m": 20
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    },
+    {
+      "id": "P05",
+      "device_id": "D05",
+      "at": {
+        "x_m": 95,
+        "y_m": 20
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    },
+    {
+      "id": "P06",
+      "device_id": "D06",
+      "at": {
+        "x_m": 7,
+        "y_m": 36
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    },
+    {
+      "id": "P07",
+      "device_id": "D07",
+      "at": {
+        "x_m": 29,
+        "y_m": 36
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    },
+    {
+      "id": "P08",
+      "device_id": "D08",
+      "at": {
+        "x_m": 51,
+        "y_m": 36
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    },
+    {
+      "id": "P09",
+      "device_id": "D09",
+      "at": {
+        "x_m": 73,
+        "y_m": 36
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    },
+    {
+      "id": "P10",
+      "device_id": "D10",
+      "at": {
+        "x_m": 95,
+        "y_m": 36
+      },
+      "actions": [
+        "THERMAL",
+        "PHOTO",
+        "READ",
+        "VERIFY",
+        "GROUND",
+        "UNGROUND",
+        "RESTORE"
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "Z01",
+      "vertices": [
+        {
+          "x_m": 42,
+          "y_m": 4
+        },
+        {
+          "x_m": 50,
+          "y_m": 4
+        },
+        {
+          "x_m": 50,
+          "y_m": 10
+        },
+        {
+          "x_m": 42,
+          "y_m": 10
+        }
+      ]
+    }
+  ],
+  "robot": {
+    "id": "R1",
+    "initial": {
+      "x_m": 6.7,
+      "y_m": 20,
+      "heading_rad": 0
+    },
+    "battery_pct": 90
+  },
+  "charger": {
+    "id": "C01",
+    "at": {
+      "x_m": 5,
+      "y_m": 5
+    }
+  },
+  "environment": {
+    "temp_c": 25,
+    "rh_pct": 60
+  }
+}

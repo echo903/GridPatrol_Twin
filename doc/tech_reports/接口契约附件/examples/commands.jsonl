@@ -1,0 +1,4 @@
+{"v":"1.0","scene_id":"S01","run_id":"demo-ok","command_id":"cmd-1","expected_tick":0,"kind":"START","args":{}}
+{"v":"1.0","scene_id":"S01","run_id":"demo-ok","command_id":"cmd-2","expected_tick":0,"kind":"CONFIRM_PLAN","args":{"plan":{"plan_id":"T01","revision":1,"scene_id":"S01","rules_version":"R1","source":"TEMPLATE","steps":[{"no":1,"action":"GOTO","target":"P01"},{"no":2,"action":"THERMAL","target":"P01"}]}}}
+{"v":"1.0","scene_id":"S01","run_id":"demo-block","command_id":"cmd-3","expected_tick":0,"kind":"START","args":{}}
+{"v":"1.0","scene_id":"S01","run_id":"demo-block","command_id":"cmd-4","expected_tick":0,"kind":"CONFIRM_PLAN","args":{"plan":{"plan_id":"T01","revision":1,"scene_id":"S01","rules_version":"R1","source":"TEMPLATE","steps":[{"no":1,"action":"GOTO","target":"P01"},{"no":2,"action":"THERMAL","target":"P01"}]}}}
